@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube → Notion 에이전트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">
+        <div class="logo-yt"><span>▶</span></div>
+        <div class="logo-arrow">→</div>
+        <div class="logo-nt">N</div>
+      </div>
+      <h1>YouTube Notion 에이전트</h1>
+      <p class="subtitle">YouTube 영상의 자막을 AI로 분석하여 Notion에 자동 저장합니다</p>
+    </header>
+
+    <main>
+
+      <!-- Search -->
+      <div class="search-card">
+        <div class="input-row">
+          <div class="url-icon">▶</div>
+          <input
+            id="urlInput"
+            type="text"
+            placeholder="YouTube URL을 붙여넣으세요"
+            autocomplete="off"
+          >
+          <button id="analyzeBtn" onclick="analyze()">
+            <span class="btn-text">분석하기</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Log panel -->
+      <div id="logPanel" class="log-panel hidden">
+        <div class="log-header">
+          <div class="log-title">
+            <span class="log-dot" id="logDot"></span>
+            <span>실시간 로그</span>
+          </div>
+          <button class="log-toggle" id="logToggleBtn" onclick="toggleLog()">접기 ▲</button>
+        </div>
+        <div id="logBody" class="log-body">
+          <div id="logEntries"></div>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div id="error" class="error-card hidden">
+        <div class="error-icon">!</div>
+        <div class="error-text">
+          <div class="error-title">오류가 발생했습니다</div>
+          <div id="errorMessage" class="error-msg"></div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="result" class="result-card hidden">
+
+        <div class="video-header">
+          <img id="thumbnail" class="thumb" src="" alt="">
+          <div class="video-info">
+            <div class="video-channel" id="channelName"></div>
+            <div class="video-title" id="videoTitle"></div>
+            <a id="notionLink" class="notion-btn" href="#" target="_blank">
+              <span class="notion-badge">N</span>
+              Notion에서 열기
+              <span class="btn-ext">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="result-body">
+
+          <div class="result-section">
+            <div class="section-label">요약</div>
+            <p id="summary" class="section-text"></p>
+          </div>
+
+          <div class="result-section">
+            <div class="section-label">키워드</div>
+            <div id="keywords" class="tag-list"></div>
+          </div>
+
+          <div class="result-section">
+            <div class="section-label">핵심 포인트</div>
+            <ul id="keyPoints" class="point-list"></ul>
+          </div>
+
+          <div class="result-section" id="sectionsSection">
+            <div class="section-label">섹션별 내용</div>
+            <div id="sections"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
